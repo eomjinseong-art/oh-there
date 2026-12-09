@@ -1,4 +1,4 @@
-# 생각난다 · Oh There
+# 파킹 생각난다 · Oh There
 
 Free parking-spot memory web app (PWA). Save level · zone · number in 3 taps, or from a photo of the pillar sign (on-device OCR). No server, no account — data stays on the device.
 

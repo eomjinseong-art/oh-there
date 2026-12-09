@@ -6,7 +6,7 @@ const $root = document.getElementById('root');
 /* ---------- i18n ---------- */
 const STR = {
 ko: {
- appName:'생각난다', tagline:'아, 여기였지!', tabHome:'홈', tabLots:'내 주차장', tabSettings:'설정',
+ appName:'파킹 생각난다', tagline:'아, 여기였지!', tabHome:'홈', tabLots:'내 주차장', tabSettings:'설정',
  last:'마지막 주차 위치', emptyTitle:'아직 저장한 곳이 없어요', emptyFound:'찾았어요! 👍', emptySub:'차를 세웠다면 지금 3초만 투자해요.',
  saveNew:'새로 저장', found:'찾았어', history:'최근 기록', noHistory:'기록이 없어요', foundTag:'찾음',
  openMap:'지도에서 보기', photoAlt:'기둥 사진',

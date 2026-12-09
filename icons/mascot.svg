@@ -1,26 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#ffffff"/><circle cx="256" cy="256" r="222" fill="#f0fdf4"/>
-  <g transform="translate(256 256) scale(0.92) translate(-318 -236)">
-    <!-- leaves -->
-    <path d="M222 206 C208 140 200 84 210 30 C230 84 240 144 244 204 Z" fill="#22c55e"/>
-    <path d="M254 204 C254 120 262 56 288 6 C294 72 282 142 270 204 Z" fill="#16a34a"/>
-    <path d="M282 206 C302 140 326 96 358 52 C342 112 318 164 300 208 Z" fill="#4ade80"/>
-    <!-- stalk -->
-    <path d="M208 200 h96 c14 0 22 10 22 24 v196 c0 36 -30 60 -70 60 s-70 -24 -70 -60 V224 c0 -14 8 -24 22 -24 z" fill="#f8fafc" stroke="#d1d5db" stroke-width="5"/>
-    <path d="M186 322 h140 v98 c0 36 -30 60 -70 60 s-70 -24 -70 -60 z" fill="#dcfce7"/>
-    <path d="M232 228 v100" stroke="#d1fae5" stroke-width="9" stroke-linecap="round"/>
-    <path d="M280 228 v100" stroke="#d1fae5" stroke-width="9" stroke-linecap="round"/>
-    <!-- face -->
-    <circle cx="228" cy="390" r="13" fill="#14532d"/>
-    <circle cx="284" cy="390" r="13" fill="#14532d"/>
-    <circle cx="233" cy="385" r="4.5" fill="#fff"/>
-    <circle cx="289" cy="385" r="4.5" fill="#fff"/>
-    <circle cx="202" cy="414" r="12" fill="#fda4af" opacity=".85"/>
-    <circle cx="310" cy="414" r="12" fill="#fda4af" opacity=".85"/>
-    <path d="M240 416 q16 16 32 0" stroke="#14532d" stroke-width="8" fill="none" stroke-linecap="round"/>
-    <!-- "!" idea mark -->
-    <g transform="translate(392 96) rotate(12)">
-      <rect x="-26" y="-74" width="52" height="100" rx="26" fill="#facc15" stroke="#f59e0b" stroke-width="6"/>
-      <circle cx="0" cy="58" r="25" fill="#facc15" stroke="#f59e0b" stroke-width="6"/>
-    </g>
-    <path d="M330 6 l-6 -22 M446 20 l18 -16 M468 92 l24 2" stroke="#fbbf24" stroke-width="11" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#ffffff"/><circle cx="256" cy="256" r="226" fill="#f0fdf4"/>
+  <g transform="translate(256 256) scale(0.92) translate(-256 -262)">
+  <g id="leek" transform="translate(262 262) rotate(-14) translate(-256 -262)">
+    <!-- leaves fanning at the top -->
+    <path d="M236 236 C214 170 196 110 176 52 C222 96 250 160 258 234 Z" fill="#22c55e"/>
+    <path d="M250 232 C252 150 262 84 292 18 C296 92 282 166 270 232 Z" fill="#16a34a"/>
+    <path d="M266 234 C292 168 322 118 366 70 C344 130 312 188 288 236 Z" fill="#4ade80"/>
+    <path d="M244 234 C236 180 232 130 236 84 C252 128 258 184 260 234 Z" fill="#15803d"/>
+    <!-- white stalk -->
+    <path d="M214 226 h84 c12 0 20 9 20 22 v176 c0 30 -24 50 -62 50 s-62 -20 -62 -50 V248 c0 -13 8 -22 20 -22 z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="5"/>
+    <path d="M194 318 h124 v106 c0 30 -24 50 -62 50 s-62 -20 -62 -50 z" fill="#ecfccb"/>
+    <path d="M236 250 v90" stroke="#d9f99d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M276 250 v90" stroke="#d9f99d" stroke-width="7" stroke-linecap="round"/>
+    <!-- small roots -->
+    <path d="M222 470 q-8 22 -18 34 M240 476 q-4 24 -6 36 M256 478 q0 24 2 36 M272 476 q4 24 8 36 M290 470 q10 22 20 34" stroke="#d6d3d1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
   </g></svg>

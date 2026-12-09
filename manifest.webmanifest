@@ -1,6 +1,6 @@
 {
-  "name": "생각난다 · Oh There",
-  "short_name": "생각난다",
+  "name": "파킹 생각난다 · Oh There",
+  "short_name": "파킹 생각난다",
   "description": "Remember where you parked. 주차 위치를 3초 만에 기억해요.",
   "id": "/",
   "start_url": "/?source=pwa",
