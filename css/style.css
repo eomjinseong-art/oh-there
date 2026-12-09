@@ -153,3 +153,9 @@ button:active,.pill:active,.tile:active,.lotcard:active,.choice:active{transform
 main.wrap{padding-bottom:calc(40px + env(safe-area-inset-bottom, 0px))}
 #panel{padding-bottom:8px}
 .panel{scroll-margin-bottom:120px}
+
+footer.foot{font-size:.72rem;color:#94a3b8;text-align:center}
+footer.foot a,footer.foot .credit{color:#94a3b8;text-decoration:none}
+footer.foot a:hover,footer.foot a:focus-visible{text-decoration:underline}
+footer.foot span{margin:0 6px}
+footer.foot + footer.foot{margin-top:6px}

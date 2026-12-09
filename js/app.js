@@ -280,7 +280,7 @@ function viewHome() {
   ${anyRec ? `<h2>${esc(t('history'))}</h2>
   ${hist.length ? `<ul class="hist">${hist.map((r) => `<li data-act="rec" data-id="${r.id}" class="${r.found ? 'done' : ''}">${r.photo ? `<img alt="" src="${r.photo}">` : ''}<div><div class="s">${esc(fmtSpot(r))}${r.found ? `<span class="tag">${esc(t('foundTag'))}</span>` : ''}</div><div class="m">${esc([r.place, ago(r.ts)].filter(Boolean).join(' · '))}</div></div></li>`).join('')}</ul>` : `<p class="muted">${esc(t('noHistory'))}</p>`}` : ''}
   ${hint}${ad}
-  <footer class="foot"><a href="/${L()}/">${esc(t('about'))}</a> · <a href="/privacy/">${esc(t('privacy'))}</a><br><a class="credit" href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">by NadooAi / 나두Ai</a></footer>`);
+  ${L() === 'ko' ? `<footer class="foot"><a href="/ko/">소개</a><span>·</span><a href="/privacy/">개인정보</a><span>·</span><a href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">나두Ai</a></footer>` : `<footer class="foot"><a href="/en/">About</a><span>·</span><a href="/privacy/">Privacy</a><span>·</span><a href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">NadooAi</a></footer>`}`);
 }
 
 const keypad = () => `<div class="pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '-'].map((k) => `<button class="opt" data-act="key" data-k="${k}">${k}</button>`).join('')}</div>`;
@@ -448,7 +448,7 @@ function viewSettings() {
   <label class="btn ghost sm" for="imp">${esc(t('import'))}</label><input class="photoin" id="imp" type="file" accept="application/json,.json">
   <button class="btn ghost sm" data-act="prefetch" id="pfbtn">${esc(t('prefetch'))}</button>
   <button class="btn danger sm" data-act="wipe">${esc(t('wipe'))}</button></div>
-  <footer class="foot"><a href="/${L()}/">${esc(t('about'))}</a> · <a href="/privacy/">${esc(t('privacy'))}</a><br><a class="credit" href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">by NadooAi / 나두Ai</a></footer>`);
+  ${L() === 'ko' ? `<footer class="foot"><a href="/ko/">소개</a><span>·</span><a href="/privacy/">개인정보</a><span>·</span><a href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">나두Ai</a></footer>` : `<footer class="foot"><a href="/en/">About</a><span>·</span><a href="/privacy/">Privacy</a><span>·</span><a href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">NadooAi</a></footer>`}`);
 }
 
 function rerenderWizard() { const y = window.scrollY; $root.innerHTML = lotWizardHtml(); window.scrollTo(0, y); }
