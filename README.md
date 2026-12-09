@@ -7,6 +7,6 @@ Free parking-spot memory web app (PWA). Save level · zone · number in 3 taps, 
 - Offline via service worker; JSON export / import
 - Plain static site (no build step). OCR: tesseract.js, vendored under `vendor/tesseract`.
 
-Live: https://oh-there.vercel.app
+Live: https://oh-there-app.vercel.app
 
 by NadooAi · MIT

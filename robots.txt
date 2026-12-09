@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oh-there.vercel.app/sitemap.xml
+Sitemap: https://oh-there-app.vercel.app/sitemap.xml

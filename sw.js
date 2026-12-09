@@ -1,4 +1,4 @@
-const VER = 'oh-there-v1';
+const VER = 'oh-there-v2';
 const SHELL = ['/', '/index.html', '/css/style.css', '/js/app.js', '/js/parse.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon.svg', '/privacy/', '/ko/', '/en/'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VER).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
