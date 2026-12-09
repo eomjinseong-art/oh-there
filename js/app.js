@@ -272,12 +272,13 @@ function viewHome() {
     const justFound = sortedRecs().length > 0;
     hero = `<section class="hero"><div class="spot empty">${esc(justFound ? t('emptyFound') : t('emptyTitle'))}</div><p class="muted">${esc(t('emptySub'))}</p></section>`;
   }
-  const hint = !standalone() && !LS.get('oh.hintOff', false) ? `<div class="hint"><span>${esc(isIos ? t('installIos') : t('install'))}${deferredInstall ? `<br><button class="chip" data-act="install" style="margin-top:8px">${esc(t('installBtn'))}</button>` : ''}</span><button data-act="hintoff" aria-label="close">×</button></div>` : '';
+  const anyRec = sortedRecs().length > 0;
+  const hint = anyRec && !standalone() && !LS.get('oh.hintOff', false) ? `<div class="hint"><span>${esc(isIos ? t('installIos') : t('install'))}${deferredInstall ? `<br><button class="chip" data-act="install" style="margin-top:8px">${esc(t('installBtn'))}</button>` : ''}</span><button data-act="hintoff" aria-label="close">×</button></div>` : '';
   const ad = L() === 'ko' ? `<a class="ad" href="${COUPANG}" target="_blank" rel="sponsored noopener"><span class="badge">${esc(t('ad'))}</span><span class="adtxt">${esc(t('adLine'))}</span><span class="cta">→</span></a><p class="adnote">${esc(t('adNote'))}</p>` : '';
   return shell('home', `${hero}
   <div class="actions"><button class="btn" data-act="new">${esc(t('saveNew'))}</button>${cur ? `<button class="btn ghost" data-act="found">${esc(t('found'))}</button>` : ''}</div>
-  <h2>${esc(t('history'))}</h2>
-  ${hist.length ? `<ul class="hist">${hist.map((r) => `<li data-act="rec" data-id="${r.id}" class="${r.found ? 'done' : ''}">${r.photo ? `<img alt="" src="${r.photo}">` : ''}<div><div class="s">${esc(fmtSpot(r))}${r.found ? `<span class="tag">${esc(t('foundTag'))}</span>` : ''}</div><div class="m">${esc([r.place, ago(r.ts)].filter(Boolean).join(' · '))}</div></div></li>`).join('')}</ul>` : `<p class="muted">${esc(t('noHistory'))}</p>`}
+  ${anyRec ? `<h2>${esc(t('history'))}</h2>
+  ${hist.length ? `<ul class="hist">${hist.map((r) => `<li data-act="rec" data-id="${r.id}" class="${r.found ? 'done' : ''}">${r.photo ? `<img alt="" src="${r.photo}">` : ''}<div><div class="s">${esc(fmtSpot(r))}${r.found ? `<span class="tag">${esc(t('foundTag'))}</span>` : ''}</div><div class="m">${esc([r.place, ago(r.ts)].filter(Boolean).join(' · '))}</div></div></li>`).join('')}</ul>` : `<p class="muted">${esc(t('noHistory'))}</p>`}` : ''}
   ${hint}${ad}
   <footer class="foot"><a href="/${L()}/">${esc(t('about'))}</a> · <a href="/privacy/">${esc(t('privacy'))}</a><br><a class="credit" href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">by NadooAi / 나두Ai</a></footer>`);
 }
@@ -395,7 +396,7 @@ function lotWizardHtml() {
   const idx = { name: 1, quick: 2, levels: 3, units: 3, zones: 4 }[step];
   let body = '', footer = '';
   const chip = (kind, k, lbl, extra) => `<button class="choice ${f[kind] === k ? 'on' : ''}" data-act="lotstyle" data-kind="${kind}" data-k="${k}" aria-pressed="${f[kind] === k}">${esc(lbl)}${extra ? ` <small>${esc(extra)}</small>` : ''}</button>`;
-  const skipNext = (nextAct, nextLbl, canSkip) => `<div class="row">${canSkip ? `<button class="btn ghost" data-act="lotskip">${esc(t('wSkip'))}</button>` : ''}<button class="btn" data-act="${nextAct}">${esc(nextLbl)}</button></div>`;
+  const skipNext = (nextAct, nextLbl) => `<button class="btn" data-act="${nextAct}">${esc(nextLbl)}</button>`;
 
   if (step === 'name') {
     body = `<h1 class="q">${esc(t('wName'))}</h1><input class="txt big" id="lname" data-lf="name" value="${esc(f.name)}" placeholder="${esc(t('wNameHint'))}" autocomplete="off" enterkeyhint="next">`;
@@ -412,7 +413,7 @@ function lotWizardHtml() {
       <div class="grid g3">${pool.map((x) => `<button class="opt tog ${f.units.includes(x) ? 'on' : ''}" data-act="lottog" data-kind="units" data-v="${esc(x)}" aria-pressed="${f.units.includes(x)}">${esc(x)}</button>`).join('')}</div>
       ${f.addOpenU ? '' : `<div class="addcustom"><button class="linkbtn" data-act="lotaddshow" data-kind="units">${esc(t('wAddCustom'))}</button></div>`}
       <div class="addcustom row" id="addrow-units" ${f.addOpenU ? '' : 'hidden'}><input class="txt" id="addtxt-units" placeholder="${esc(t('wCustomHint'))}" autocomplete="off" enterkeyhint="done"><button class="btn sm" style="flex:0 0 auto;width:auto;padding:0 18px" data-act="lotaddok" data-kind="units">${esc(t('ok'))}</button></div>`;
-    footer = skipNext('lotsave', t('save'), true);
+    footer = skipNext('lotsave', t('save'));
   } else if (step === 'levels' || step === 'zones') {
     const isLv = step === 'levels'; const kind = isLv ? 'lvStyle' : 'znStyle';
     const styles = isLv ? LV_STYLES() : ZN_STYLES();
@@ -431,10 +432,9 @@ function lotWizardHtml() {
       ${(st === 'custom' || f['addOpen' + (isLv ? 'L' : 'Z')]) ? '' : `<div class="addcustom"><button class="linkbtn" data-act="lotaddshow" data-kind="${isLv ? 'levels' : 'zones'}">${esc(t('wAddCustom'))}</button></div>`}
       <div class="addcustom row" id="addrow-${isLv ? 'levels' : 'zones'}" ${(st === 'custom' || f['addOpen' + (isLv ? 'L' : 'Z')]) ? '' : 'hidden'}><input class="txt" id="addtxt-${isLv ? 'levels' : 'zones'}" placeholder="${esc(t('wCustomHint'))}" autocomplete="off" enterkeyhint="done"><button class="btn sm" style="flex:0 0 auto;width:auto;padding:0 18px" data-act="lotaddok" data-kind="${isLv ? 'levels' : 'zones'}">${esc(t('ok'))}</button></div>`;
     }
-    footer = skipNext(isLv ? 'lotnext' : 'lotsave', isLv ? t('wNext') : t('save'), true);
+    footer = skipNext(isLv ? 'lotnext' : 'lotsave', isLv ? t('wNext') : t('save'));
   }
-  const prog = `<span class="prog" aria-label="${idx}/${total}">${idx}/${total}</span>`;
-  return `<header class="top"><div class="in"><button class="back" data-act="lotprev">${esc(t('back'))}</button><span class="brand" style="margin:0 auto 0 0">${esc(f.name.trim() || t('lotsTitle'))}</span>${prog}</div></header>
+  return `<header class="top"><div class="in"><button class="back" data-act="lotprev">${esc(t('back'))}</button><span class="brand" style="margin:0 auto 0 0">${esc(f.name.trim() || t('lotsTitle'))}</span></div></header>
   <main class="wrap wiz">${body}${footer ? `<div class="savebar">${footer}</div>` : '<div class="savebar ghostbar"></div>'}</main>`;
 }
 function viewLotEdit(id) { if (!lotForm) lotForm = initLotForm(id); return lotWizardHtml(); }
