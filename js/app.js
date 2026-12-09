@@ -17,15 +17,20 @@ ko: {
  memo:'메모 (선택)', memoHint:'예: 엘리베이터 바로 앞 기둥', saved:'저장했어요. 생각난다!', needOne:'층·구역·번호 중 하나는 적어 주세요',
  numRange:'범위', photoSaved:'사진 저장됨',
  lotsTitle:'내 주차장', lotsSub:'자주 가는 곳의 층·구역 이름을 정해 두면 저장할 때 버튼이 그대로 바뀌어요.', addLot:'+ 주차장 추가', noLots:'아직 없어요. 자주 가는 곳을 추가해 보세요.', use:'여기 주차', edit:'수정',
- lotName:'이름', lotNameHint:'예: 우리 아파트, 코엑스', lotLevels:'층 이름 (쉼표로 구분)', lotZones:'구역 이름 (쉼표로 구분)', lotNum:'번호 범위 (선택)', from:'부터', to:'까지',
+ lotName:'이름', lotNameHint:'예: 코엑스, 우리 아파트', lotLevels:'층 이름 (쉼표로 구분)', lotZones:'구역 이름 (쉼표로 구분)', lotNum:'번호 범위 (선택)', from:'부터', to:'까지',
  presets:'빠른 채우기', delete:'삭제', confirmDelLot:'이 주차장을 지울까요?', confirmDelRec:'이 기록을 지울까요?', lotSaved:'주차장을 저장했어요', nameNeeded:'이름을 적어 주세요',
  pLvKo:'B1~B7·1F·옥상', pLvP:'P1~P7', pLvLevel:'Level 1~7', pLvNeg:'-1~-5', pZoneAZ:'A~Z', pZoneAF:'A~F', pZoneColor:'색깔', pZoneAnimal:'동물', pZoneNum:'1~9',
  colors:'빨강,주황,노랑,초록,파랑,보라,분홍,회색', animals:'토끼,사자,기린,펭귄,코끼리,곰,호랑이,돌고래',
+ wName:'이름이 뭐예요?', wNameHint:'예: 코엑스, 우리 아파트', wLevel:'층은 어떻게 표시돼요?', wZone:'구역은 어떻게 표시돼요?',
+ wTapLevels:'이 주차장에 있는 층을 눌러 고르세요', wTapZones:'이 주차장에 있는 구역을 눌러 고르세요',
+ wLvB:'B1, B2… (지하)', wLvP:'P1, P2…', wLvNeg:'-1, -2…', wLvF:'1F, 2F… (지상)', wUnknown:'잘 모르겠어요', wDefault:'(기본값)',
+ wZnAz:'A, B, C…', wZnColor:'색깔', wZnAnimal:'동물', wZnNum:'숫자', wZnNone:'구역 없음',
+ wAddCustom:'+ 직접 추가', wCustomHint:'예: 옥상, 하늘', wNext:'다음', wSkip:'건너뛰기', wStep:'단계', wSummary:'적용될 버튼', wNoZoneSum:'구역 버튼 없이 직접 입력',
  settings:'설정', language:'언어', auto:'자동', data:'내 데이터', dataNote:'기록은 이 기기 안에만 있어요. 서버로 보내지 않아요.', export:'내보내기 (JSON)', import:'가져오기 (JSON)', importDone:'가져왔어요', importFail:'파일을 읽을 수 없어요',
  prefetch:'오프라인용 사진 인식 미리 받기', prefetchBusy:'내려받는 중…', prefetchDone:'준비 끝! 신호 없는 지하에서도 사진 인식이 돼요.', prefetchFail:'받지 못했어요. 신호가 좋을 때 다시 해 주세요.',
  wipe:'모든 기록 지우기', confirmWipe:'정말 모두 지울까요? 되돌릴 수 없어요.', wiped:'모두 지웠어요', privacy:'개인정보 안내', about:'소개',
  install:'홈 화면에 추가하면 앱처럼 열려요.', installIos:'홈 화면에 추가하면 앱처럼 열려요. 사파리 아래 공유(□↑) → 「홈 화면에 추가」', installBtn:'홈 화면에 추가',
- ad:'광고', adLine:'주차 위치는 생각났다! 이제 장바구니 속 물건도 생각나게 해 볼까요? 🛒', adCta:'구경하러 가기 →', adNote:'이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+ ad:'광고', adLine:'주차 위치 생각났다! 장바구니도 볼까요? 🛒', adCta:'구경하러 가기 →', adNote:'이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
  reactivate:'다시 현재 위치로', close:'닫기', ago:'전', now:'방금 전',
  defLevels:'B1,B2,B3,B4,B5,B6,B7,1F,2F,3F,옥상'
 },
@@ -45,6 +50,11 @@ en: {
  presets:'Quick fill', delete:'Delete', confirmDelLot:'Delete this lot?', confirmDelRec:'Delete this record?', lotSaved:'Lot saved', nameNeeded:'Enter a name',
  pLvKo:'B1–B7·1F·Roof', pLvP:'P1–P7', pLvLevel:'Level 1–7', pLvNeg:'-1 to -5', pZoneAZ:'A–Z', pZoneAF:'A–F', pZoneColor:'Colors', pZoneAnimal:'Animals', pZoneNum:'1–9',
  colors:'Red,Orange,Yellow,Green,Blue,Purple,Pink,Gray', animals:'Rabbit,Lion,Giraffe,Penguin,Elephant,Bear,Tiger,Dolphin',
+ wName:"What's it called?", wNameHint:'e.g. City Mall, my apartment', wLevel:'How are the levels labeled?', wZone:'How are the zones labeled?',
+ wTapLevels:'Tap the levels that exist in this lot', wTapZones:'Tap the zones that exist in this lot',
+ wLvB:'B1, B2… (basement)', wLvP:'P1, P2…', wLvNeg:'-1, -2…', wLvF:'1F, 2F… (above ground)', wUnknown:'Not sure', wDefault:'(default)',
+ wZnAz:'A, B, C…', wZnColor:'Colors', wZnAnimal:'Animals', wZnNum:'Numbers', wZnNone:'No zones',
+ wAddCustom:'+ Add my own', wCustomHint:'e.g. Roof, Sky', wNext:'Next', wSkip:'Skip', wStep:'Step', wSummary:'Buttons you’ll get', wNoZoneSum:'No zone buttons — type it yourself',
  settings:'Settings', language:'Language', auto:'Auto', data:'My data', dataNote:'Records stay on this device. Nothing is sent to a server.', export:'Export (JSON)', import:'Import (JSON)', importDone:'Imported', importFail:'Could not read the file',
  prefetch:'Download photo reading for offline', prefetchBusy:'Downloading…', prefetchDone:'Ready! Photo reading works even underground.', prefetchFail:'Download failed. Try again with a good signal.',
  wipe:'Erase all records', confirmWipe:'Erase everything? This cannot be undone.', wiped:'Erased', privacy:'Privacy', about:'About',
@@ -231,13 +241,13 @@ function viewHome() {
     hero = `<section class="hero"><div class="spot empty">${esc(justFound ? t('emptyFound') : t('emptyTitle'))}</div><p class="muted">${esc(t('emptySub'))}</p></section>`;
   }
   const hint = !standalone() && !LS.get('oh.hintOff', false) ? `<div class="hint"><span>${esc(isIos ? t('installIos') : t('install'))}${deferredInstall ? `<br><button class="chip" data-act="install" style="margin-top:8px">${esc(t('installBtn'))}</button>` : ''}</span><button data-act="hintoff" aria-label="close">×</button></div>` : '';
-  const ad = L() === 'ko' ? `<a class="ad" href="${COUPANG}" target="_blank" rel="sponsored noopener"><span class="badge">${esc(t('ad'))}</span><b>${esc(t('adLine'))}</b><span class="cta">${esc(t('adCta'))}</span></a><p class="adnote">${esc(t('adNote'))}</p>` : '';
+  const ad = L() === 'ko' ? `<a class="ad" href="${COUPANG}" target="_blank" rel="sponsored noopener"><span class="badge">${esc(t('ad'))}</span><span class="adtxt">${esc(t('adLine'))}</span><span class="cta">→</span></a><p class="adnote">${esc(t('adNote'))}</p>` : '';
   return shell('home', `${hero}
   <div class="actions"><button class="btn" data-act="new">${esc(t('saveNew'))}</button>${cur ? `<button class="btn ghost" data-act="found">${esc(t('found'))}</button>` : ''}</div>
   <h2>${esc(t('history'))}</h2>
   ${hist.length ? `<ul class="hist">${hist.map((r) => `<li data-act="rec" data-id="${r.id}" class="${r.found ? 'done' : ''}">${r.photo ? `<img alt="" src="${r.photo}">` : ''}<div><div class="s">${esc(fmtSpot(r))}${r.found ? `<span class="tag">${esc(t('foundTag'))}</span>` : ''}</div><div class="m">${esc([r.place, ago(r.ts)].filter(Boolean).join(' · '))}</div></div></li>`).join('')}</ul>` : `<p class="muted">${esc(t('noHistory'))}</p>`}
   ${hint}${ad}
-  <footer class="foot"><a href="/${L()}/">${esc(t('about'))}</a> · <a href="/privacy/">${esc(t('privacy'))}</a><br>by NadooAi</footer>`);
+  <footer class="foot"><a href="/${L()}/">${esc(t('about'))}</a> · <a href="/privacy/">${esc(t('privacy'))}</a><br><a class="credit" href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">by NadooAi / 나두Ai</a></footer>`);
 }
 
 function panelHtml(d) {
@@ -247,8 +257,7 @@ function panelHtml(d) {
   if (d.step === 'level') return `<div class="panel">${mk(levels, 'level', levels.some((x) => x.length > 4) ? 'g3' : '')}${free('level', t('typeOwn'))}</div>`;
   if (d.step === 'zone') return `<div class="panel">${mk(zones, 'zone', zones.every((z) => z.length <= 1) ? 'g6' : 'g3')}${free('zone', t('typeOwn'))}</div>`;
   if (d.step === 'number') {
-    const range = lot && (lot.numMin || lot.numMax) ? `<p class="muted" style="margin:0 0 8px">${esc(t('numRange'))}: ${esc(lot.numMin ?? '')}–${esc(lot.numMax ?? '')}</p>` : '';
-    return `<div class="panel">${range}<input class="txt" id="free" data-bind="number" value="${esc(d.number)}" placeholder="${esc(t('typeOwn'))}" autocomplete="off" enterkeyhint="done" style="font-size:1.6rem;font-weight:800">
+    return `<div class="panel"><input class="txt" id="free" data-bind="number" value="${esc(d.number)}" placeholder="${esc(t('typeOwn'))}" autocomplete="off" enterkeyhint="done" style="font-size:1.6rem;font-weight:800">
     <div class="pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '-'].map((k) => `<button class="opt" data-act="key" data-k="${k}">${k}</button>`).join('')}</div>
     <button class="btn sm" data-act="stepnext">${esc(t('ok'))}</button></div>`;
   }
@@ -257,6 +266,7 @@ function panelHtml(d) {
 function viewSave() {
   const d = draft || (draft = newDraft());
   const tile = (f, lbl) => `<button class="tile ${d.step === f ? 'on' : ''}" data-act="step" data-f="${f}"><small>${esc(lbl)}</small><b>${esc(d[f] || '·')}</b></button>`;
+  const noZone = !!(labels().lot && labels().lot.zoneNone);
   return `<header class="top"><div class="in"><button class="back" data-act="cancel">${esc(t('back'))}</button><span class="brand" style="margin:0 auto 0 0">${esc(t('saveTitle'))}</span><button class="chip" data-act="lang">${L() === 'ko' ? 'EN' : '한'}</button></div></header>
   <main class="wrap">
   <div style="margin-top:14px"><label class="btn ghost" for="photo">${esc(d.photo ? t('retake') : t('takePhoto'))}</label>
@@ -264,7 +274,7 @@ function viewSave() {
   ${d.photo ? `<img class="thumb" alt="${esc(t('photoAlt'))}" src="${d.photo}" data-act="zoomdraft" style="max-height:120px">` : ''}
   <div class="ocr" id="ocrmsg" aria-live="polite">${esc(d.ocr)}</div></div>
   ${S.lots.length ? `<span class="fieldlbl">${esc(t('lot'))}</span><div><button class="pill ${!d.lotId ? 'on' : ''}" data-act="lot" data-id="">${esc(t('noLot'))}</button>${S.lots.map((l) => `<button class="pill ${d.lotId === l.id ? 'on' : ''}" data-act="lot" data-id="${l.id}">${esc(l.name)}</button>`).join('')}</div>` : ''}
-  <div class="tiles">${tile('level', t('level'))}${tile('zone', t('zone'))}${tile('number', t('number'))}</div>
+  <div class="tiles${noZone ? ' two' : ''}">${tile('level', t('level'))}${noZone ? '' : tile('zone', t('zone'))}${tile('number', t('number'))}</div>
   <div id="panel">${panelHtml(d)}</div>
   <label class="fieldlbl" for="place">${esc(t('place'))}</label>
   <input class="txt" id="place" data-bind="place" value="${esc(d.place)}" placeholder="${esc(t('placeHint'))}" autocomplete="off">
@@ -276,26 +286,83 @@ function viewSave() {
   </main>`;
 }
 
-const lotSummary = (l) => `${l.levels.slice(0, 6).join(', ')}${l.levels.length > 6 ? '…' : ''} / ${l.zones.slice(0, 6).join(', ')}${l.zones.length > 6 ? '…' : ''}`;
+const lotSummary = (l) => {
+  const lv = l.levels.length ? l.levels : defaultLevels();
+  const zn = l.zoneNone ? t('wZnNone') : (l.zones.length ? l.zones : AZ);
+  const cut = (a) => a.slice(0, 6).join(', ') + (a.length > 6 ? '…' : '');
+  return `${cut(lv)} / ${Array.isArray(zn) ? cut(zn) : esc(zn)}`;
+};
 function viewLots() {
   return shell('lots', `<h1>${esc(t('lotsTitle'))}</h1><p class="muted">${esc(t('lotsSub'))}</p>
   <button class="btn" data-act="addlot">${esc(t('addLot'))}</button><div style="height:14px"></div>
-  ${S.lots.length ? S.lots.map((l) => `<div class="card lotcard"><div class="nm">${esc(l.name)}</div><div class="muted">${esc(lotSummary(l))}</div><div class="row"><button class="btn sm" data-act="uselot" data-id="${l.id}">${esc(t('use'))}</button><button class="btn sm ghost" data-act="editlot" data-id="${l.id}">${esc(t('edit'))}</button></div></div>`).join('') : `<p class="muted">${esc(t('noLots'))}</p>`}`);
+  ${S.lots.length ? S.lots.map((l) => `<div class="card lotcard"><div class="nm">${esc(l.name)}</div><div class="muted">${lotSummary(l)}</div><div class="row"><button class="btn sm" data-act="uselot" data-id="${l.id}">${esc(t('use'))}</button><button class="btn sm ghost" data-act="editlot" data-id="${l.id}">${esc(t('edit'))}</button></div></div>`).join('') : `<p class="muted">${esc(t('noLots'))}</p>`}`);
 }
+
+/* ---- lot wizard: one question per screen ---- */
 let lotForm = null;
-function viewLotEdit(id) {
-  if (!lotForm) { const l = lotById(id); lotForm = l ? { ...l, levelsT: l.levels.join(', '), zonesT: l.zones.join(', ') } : { id: null, name: '', levelsT: defaultLevels().join(', '), zonesT: AZ.join(', '), numMin: '', numMax: '' }; }
-  const f = lotForm;
-  const pre = (a, k, lbl) => `<button class="pill" data-act="preset" data-a="${a}" data-k="${k}">${esc(t(lbl))}</button>`;
-  return `<header class="top"><div class="in"><button class="back" data-act="lotback">${esc(t('back'))}</button><span class="brand" style="margin:0 auto 0 0">${esc(t('lotsTitle'))}</span></div></header><main class="wrap">
-  <label class="fieldlbl" for="lname">${esc(t('lotName'))}</label><input class="txt" id="lname" data-lf="name" value="${esc(f.name)}" placeholder="${esc(t('lotNameHint'))}">
-  <label class="fieldlbl" for="llv">${esc(t('lotLevels'))}</label><textarea class="txt" id="llv" data-lf="levelsT" rows="2">${esc(f.levelsT)}</textarea>
-  <div class="muted">${esc(t('presets'))}</div><div>${pre('level', 'ko', 'pLvKo')}${pre('level', 'p', 'pLvP')}${pre('level', 'lv', 'pLvLevel')}${pre('level', 'neg', 'pLvNeg')}</div>
-  <label class="fieldlbl" for="lzn">${esc(t('lotZones'))}</label><textarea class="txt" id="lzn" data-lf="zonesT" rows="2">${esc(f.zonesT)}</textarea>
-  <div class="muted">${esc(t('presets'))}</div><div>${pre('zone', 'az', 'pZoneAZ')}${pre('zone', 'af', 'pZoneAF')}${pre('zone', 'color', 'pZoneColor')}${pre('zone', 'animal', 'pZoneAnimal')}${pre('zone', 'num', 'pZoneNum')}</div>
-  <span class="fieldlbl">${esc(t('lotNum'))}</span><div class="row"><input class="txt" inputmode="numeric" data-lf="numMin" value="${esc(f.numMin ?? '')}" placeholder="${esc(t('from'))}"><input class="txt" inputmode="numeric" data-lf="numMax" value="${esc(f.numMax ?? '')}" placeholder="${esc(t('to'))}"></div>
-  <div class="savebar"><button class="btn" data-act="lotsave">${esc(t('save'))}</button>${f.id ? `<button class="btn danger sm" style="margin-top:10px" data-act="lotdel">${esc(t('delete'))}</button>` : ''}</div></main>`;
+const rng = (n, fmt) => Array.from({ length: n }, (_, i) => fmt(i + 1));
+const LV_STYLES = () => ({ b: { chip: 'wLvB', cands: rng(8, (n) => 'B' + n) }, p: { chip: 'wLvP', cands: rng(8, (n) => 'P' + n) }, neg: { chip: 'wLvNeg', cands: rng(8, (n) => '-' + n) }, f: { chip: 'wLvF', cands: [...rng(6, (n) => n + 'F'), L() === 'ko' ? '옥상' : 'Roof'] } });
+const ZN_STYLES = () => ({ az: { chip: 'wZnAz', cands: AZ }, color: { chip: 'wZnColor', cands: splitList(t('colors')) }, animal: { chip: 'wZnAnimal', cands: splitList(t('animals')) }, num: { chip: 'wZnNum', cands: rng(9, (n) => String(n)) } });
+const eqList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+function detectStyle(styles, list, isNone) {
+  if (isNone) return 'none';
+  if (!list || !list.length) return 'default';
+  for (const [k, s] of Object.entries(styles)) if (eqList(s.cands, list)) return k;
+  // mostly one style (plus a few custom labels) -> that style; otherwise custom
+  for (const [k, s] of Object.entries(styles)) if (list.filter((x) => s.cands.includes(x)).length * 2 >= list.length) return k;
+  return 'custom';
 }
+function initLotForm(id) {
+  const l = lotById(id);
+  if (!l) return { id: null, step: 1, name: '', lvStyle: null, levels: [], lvCustom: [], znStyle: null, zones: [], znCustom: [], lat: null, lon: null };
+  const lvStyle = detectStyle(LV_STYLES(), l.levels, false);
+  const znStyle = detectStyle(ZN_STYLES(), l.zones, l.zoneNone);
+  const extra = (styles, st, list) => (st === 'custom' ? list.slice() : (styles[st] ? list.filter((x) => !styles[st].cands.includes(x)) : []));
+  return { id: l.id, step: 1, name: l.name, lvStyle, levels: l.levels.slice(), lvCustom: extra(LV_STYLES(), lvStyle, l.levels), znStyle, zones: l.zones.slice(), znCustom: extra(ZN_STYLES(), znStyle, l.zones), lat: l.lat ?? null, lon: l.lon ?? null };
+}
+const lotLevelsOut = (f) => (f.lvStyle === null || f.lvStyle === 'default' ? [] : f.levels);
+const lotZonesOut = (f) => (f.znStyle === null || f.znStyle === 'default' || f.znStyle === 'none' ? [] : f.zones);
+function lotWizardHtml() {
+  const f = lotForm; const step = f.step;
+  const dots = [1, 2, 3].map((n) => `<i class="${n <= step ? 'on' : ''}"></i>`).join('');
+  let body = '', footer = '';
+  const chip = (kind, k, lbl, extra) => `<button class="choice ${f[kind] === k ? 'on' : ''}" data-act="lotstyle" data-kind="${kind}" data-k="${k}">${esc(lbl)}${extra ? ` <small>${esc(extra)}</small>` : ''}</button>`;
+  if (step === 1) {
+    body = `<h1 class="q">${esc(t('wName'))}</h1><input class="txt big" id="lname" data-lf="name" value="${esc(f.name)}" placeholder="${esc(t('wNameHint'))}" autocomplete="off" enterkeyhint="next">`;
+    footer = `<button class="btn" data-act="lotnext" id="lotnext" ${f.name.trim() ? '' : 'disabled'}>${esc(t('wNext'))}</button>`;
+  } else if (step === 2 || step === 3) {
+    const isLv = step === 2; const kind = isLv ? 'lvStyle' : 'znStyle';
+    const styles = isLv ? LV_STYLES() : ZN_STYLES();
+    const st = f[kind];
+    body = `<h1 class="q">${esc(t(isLv ? 'wLevel' : 'wZone'))}</h1><div class="choices">`
+      + Object.entries(styles).map(([k, s]) => chip(kind, k, t(s.chip))).join('')
+      + (isLv ? '' : chip(kind, 'none', t('wZnNone')))
+      + chip(kind, 'default', t('wUnknown'), t('wDefault')) + '</div>';
+    if (st && st !== 'default' && st !== 'none') {
+      const pool = st === 'custom' ? [] : styles[st].cands.slice();
+      const custom = isLv ? f.lvCustom : f.znCustom;
+      const sel = isLv ? f.levels : f.zones;
+      for (const c of [...custom, ...sel]) if (!pool.includes(c)) pool.push(c);
+      body += `<p class="muted" style="margin:18px 0 8px">${esc(t(isLv ? 'wTapLevels' : 'wTapZones'))}</p>
+      <div class="grid ${(st === 'az' || st === 'num') ? 'g6' : (pool.every((x) => /^[A-Za-z0-9-]{1,3}$/.test(x)) ? '' : 'g3')}">${pool.map((x) => `<button class="opt tog ${sel.includes(x) ? 'on' : ''}" data-act="lottog" data-kind="${isLv ? 'levels' : 'zones'}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      ${(st === 'custom' || f['addOpen' + (isLv ? 'L' : 'Z')]) ? '' : `<div class="addcustom"><button class="linkbtn" data-act="lotaddshow" data-kind="${isLv ? 'levels' : 'zones'}">${esc(t('wAddCustom'))}</button></div>`}
+      <div class="addcustom row" id="addrow-${isLv ? 'levels' : 'zones'}" ${(st === 'custom' || f['addOpen' + (isLv ? 'L' : 'Z')]) ? '' : 'hidden'}><input class="txt" id="addtxt-${isLv ? 'levels' : 'zones'}" placeholder="${esc(t('wCustomHint'))}" autocomplete="off" enterkeyhint="done"><button class="btn sm" style="flex:0 0 auto;width:auto;padding:0 18px" data-act="lotaddok" data-kind="${isLv ? 'levels' : 'zones'}">${esc(t('ok'))}</button></div>`;
+    }
+    if (st === 'default') {
+      const d = isLv ? defaultLevels() : AZ;
+      body += `<p class="muted" style="margin:18px 0 6px">${esc(t('wSummary'))}</p><p class="sumtxt">${esc(d.join(', '))}</p>`;
+    }
+    if (!isLv) {
+      const lv = lotLevelsOut(f).length ? lotLevelsOut(f) : defaultLevels();
+      const zn = f.znStyle === 'none' ? null : (lotZonesOut(f).length ? lotZonesOut(f) : AZ);
+      body += `<div class="sumcard"><div class="muted">${esc(t('wSummary'))}</div><div><b>${esc(t('level'))}</b> ${esc(lv.join(', '))}</div><div><b>${esc(t('zone'))}</b> ${zn ? esc(zn.join(', ')) : esc(t('wNoZoneSum'))}</div></div>`;
+    }
+    footer = `<div class="row"><button class="btn ghost" data-act="lotskip">${esc(t('wSkip'))}</button><button class="btn" data-act="${isLv ? 'lotnext' : 'lotsave'}">${esc(isLv ? t('wNext') : t('save'))}</button></div>${f.id && !isLv ? `<button class="btn danger sm" style="margin-top:10px" data-act="lotdel">${esc(t('delete'))}</button>` : ''}`;
+  }
+  return `<header class="top"><div class="in"><button class="back" data-act="lotprev">${esc(t('back'))}</button><span class="brand" style="margin:0 auto 0 0">${esc(f.name.trim() || t('lotsTitle'))}</span><span class="dots" aria-label="${step}/3">${dots}</span></div></header>
+  <main class="wrap">${body}<div class="savebar">${footer}</div></main>`;
+}
+function viewLotEdit(id) { if (!lotForm) lotForm = initLotForm(id); return lotWizardHtml(); }
 
 function viewSettings() {
   return shell('settings', `<h1>${esc(t('settings'))}</h1>
@@ -306,9 +373,10 @@ function viewSettings() {
   <label class="btn ghost sm" for="imp">${esc(t('import'))}</label><input class="photoin" id="imp" type="file" accept="application/json,.json">
   <button class="btn ghost sm" data-act="prefetch" id="pfbtn">${esc(t('prefetch'))}</button>
   <button class="btn danger sm" data-act="wipe">${esc(t('wipe'))}</button></div>
-  <footer class="foot"><a href="/${L()}/">${esc(t('about'))}</a> · <a href="/privacy/">${esc(t('privacy'))}</a><br>by NadooAi</footer>`);
+  <footer class="foot"><a href="/${L()}/">${esc(t('about'))}</a> · <a href="/privacy/">${esc(t('privacy'))}</a><br><a class="credit" href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">by NadooAi / 나두Ai</a></footer>`);
 }
 
+function rerenderWizard() { const y = window.scrollY; $root.innerHTML = lotWizardHtml(); window.scrollTo(0, y); }
 function render() {
   clearInterval(tick);
   document.documentElement.lang = L();
@@ -378,18 +446,49 @@ const actions = {
   addlot() { lotForm = null; go('#/lot/new'); },
   editlot(el) { lotForm = null; go('#/lot/' + el.dataset.id); },
   uselot(el) { draft = newDraft(el.dataset.id); const l = lotById(el.dataset.id); draft.place = l.name; if (l.lat != null) { draft.lat = l.lat; draft.lon = l.lon; } go('#/save'); },
+  lotprev() { if (lotForm && lotForm.step > 1) { lotForm.step--; rerenderWizard(); } else { lotForm = null; go('#/lots'); } },
   lotback() { lotForm = null; go('#/lots'); },
-  preset(el) {
-    const a = el.dataset.a, k = el.dataset.k; let v;
-    if (a === 'level') v = { ko: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', '1F', '옥상'], p: [1, 2, 3, 4, 5, 6, 7].map((n) => 'P' + n), lv: [1, 2, 3, 4, 5, 6, 7].map((n) => 'Level ' + n), neg: [1, 2, 3, 4, 5].map((n) => '-' + n) }[k];
-    else v = { az: AZ, af: 'ABCDEF'.split(''), color: splitList(t('colors')), animal: splitList(t('animals')), num: '123456789'.split('') }[k];
-    lotForm[a === 'level' ? 'levelsT' : 'zonesT'] = v.join(', ');
-    document.getElementById(a === 'level' ? 'llv' : 'lzn').value = v.join(', ');
+  lotnext() {
+    if (lotForm.step === 1 && !lotForm.name.trim()) { toast(t('nameNeeded')); return; }
+    lotForm.step++; rerenderWizard(); window.scrollTo(0, 0);
+  },
+  lotskip() {
+    const f = lotForm; const isLv = f.step === 2;
+    if (!f[isLv ? 'lvStyle' : 'znStyle']) f[isLv ? 'lvStyle' : 'znStyle'] = 'default';
+    if (isLv) { f.step = 3; rerenderWizard(); } else actions.lotsave();
+    window.scrollTo(0, 0);
+  },
+  lotstyle(el) {
+    const kind = el.dataset.kind, k = el.dataset.k; const f = lotForm;
+    const isLv = kind === 'lvStyle';
+    f[kind] = k;
+    const listKey = isLv ? 'levels' : 'zones';
+    if (k === 'default' || k === 'none') f[listKey] = [];
+    else if (k === 'custom') f[listKey] = (isLv ? f.lvCustom : f.znCustom).slice();
+    else f[listKey] = []; // user taps the ones that exist
+    rerenderWizard();
+  },
+  lottog(el) {
+    const key = el.dataset.kind, v = el.dataset.v; const arr = lotForm[key];
+    const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else {
+      // keep pool order
+      const styles = key === 'levels' ? LV_STYLES() : ZN_STYLES(); const st = key === 'levels' ? lotForm.lvStyle : lotForm.znStyle;
+      const pool = st && styles[st] ? styles[st].cands : [];
+      arr.push(v); arr.sort((a, b) => { const ia = pool.indexOf(a), ib = pool.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+    }
+    rerenderWizard();
+  },
+  lotaddshow(el) { const k = el.dataset.kind; lotForm[k === 'levels' ? 'addOpenL' : 'addOpenZ'] = true; rerenderWizard(); const row = document.getElementById('addrow-' + k); if (row) row.querySelector('input').focus(); },
+  lotaddok(el) {
+    const k = el.dataset.kind; const inp = document.getElementById('addtxt-' + k); const v = inp.value.trim(); if (!v) return;
+    const custom = k === 'levels' ? lotForm.lvCustom : lotForm.znCustom;
+    if (!custom.includes(v)) custom.push(v);
+    if (!lotForm[k].includes(v)) lotForm[k].push(v);
+    rerenderWizard();
   },
   async lotsave() {
-    const f = lotForm; if (!f.name.trim()) return toast(t('nameNeeded'));
-    const num = (x) => (x === '' || x == null || isNaN(+x) ? null : +x);
-    const lot = { id: f.id || uid(), name: f.name.trim(), levels: splitList(f.levelsT), zones: splitList(f.zonesT), numMin: num(f.numMin), numMax: num(f.numMax), lat: f.lat ?? null, lon: f.lon ?? null };
+    const f = lotForm; if (!f.name.trim()) { f.step = 1; rerenderWizard(); return toast(t('nameNeeded')); }
+    const lot = { id: f.id || uid(), name: f.name.trim(), levels: lotLevelsOut(f), zones: lotZonesOut(f), zoneNone: f.znStyle === 'none', numMin: null, numMax: null, lat: f.lat ?? null, lon: f.lon ?? null };
     const i = S.lots.findIndex((l) => l.id === lot.id); if (i >= 0) S.lots[i] = lot; else S.lots.push(lot);
     saveLots(); lotForm = null; toast(t('lotSaved')); go('#/lots');
   },
@@ -428,9 +527,14 @@ document.addEventListener('click', (e) => {
 document.addEventListener('input', (e) => {
   const el = e.target;
   if (el.dataset.bind && draft) { draft[el.dataset.bind] = el.value; const tl = document.querySelector(`.tile[data-f="${el.dataset.bind}"] b`); if (tl) tl.textContent = el.value || '·'; }
-  if (el.dataset.lf && lotForm) lotForm[el.dataset.lf] = el.value;
+  if (el.dataset.lf && lotForm) { lotForm[el.dataset.lf] = el.value; const nb = document.getElementById('lotnext'); if (nb && lotForm.step === 1) nb.disabled = !lotForm.name.trim(); }
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'free') { e.preventDefault(); actions.stepnext(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'free') { e.preventDefault(); actions.stepnext(); }
+  if (e.target.id === 'lname') { e.preventDefault(); actions.lotnext(); }
+  if (e.target.id && e.target.id.startsWith('addtxt-')) { e.preventDefault(); actions.lotaddok({ dataset: { kind: e.target.id.slice(7) } }); }
+});
 document.addEventListener('change', async (e) => {
   const el = e.target;
   if (el.id === 'photo' && el.files[0]) await handlePhoto(el.files[0]);
