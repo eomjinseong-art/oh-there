@@ -85,7 +85,28 @@
     };
   }
 
-  var api = { parseSpot: parseSpot, lvKey: lvKey, matchLabel: matchLabel };
+  /* Mechanical / tower ticket: {unit, ticket}. units: known unit labels of the lot */
+  function parseTicket(raw, units) {
+    var text = String(raw || '').replace(/[|]/g, '1').replace(/[–—−‐_]/g, '-').toUpperCase();
+    var unit = '', m;
+    var us = (units || []).slice().sort(function (a, b) { return String(b).length - String(a).length; });
+    for (var i = 0; i < us.length && !unit; i++) {
+      var u = String(us[i]).toUpperCase();
+      if (u && text.indexOf(u) >= 0) unit = us[i];
+    }
+    if (!unit && (m = /(?<![0-9])(\d{1,2})\s*(?:호기|號機|号機|HO)/.exec(text))) unit = m[1] + '호기';
+    var ticket = '';
+    if ((m = /(?:출고|주차권|발권|TICKET|NO\.?|번호)\s*(?:번호)?\s*[:.#-]?\s*([0-9]{2,8})(?![0-9])/.exec(text))) ticket = m[1];
+    if (!ticket) {
+      var nums = text.match(/(?<![0-9A-Z])[0-9]{2,8}(?![0-9A-Z])/g) || [];
+      nums = nums.filter(function (n) { return !(unit && unit.indexOf(n) === 0); });
+      nums.sort(function (a, b) { return b.length - a.length; });
+      if (nums.length) ticket = nums[0];
+    }
+    return { unit: unit, ticket: ticket };
+  }
+
+  var api = { parseSpot: parseSpot, parseTicket: parseTicket, lvKey: lvKey, matchLabel: matchLabel };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.OhParse = api;
 })(typeof window !== 'undefined' ? window : globalThis);

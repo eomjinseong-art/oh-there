@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0284c7"/><circle cx="32" cy="32" r="22" fill="#fff"/><text x="32" y="44" font-family="Arial,sans-serif" font-weight="800" font-size="34" text-anchor="middle" fill="#0284c7">P</text><circle cx="48" cy="16" r="5" fill="#facc15"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#ffffff"/><circle cx="256" cy="256" r="222" fill="#f0fdf4"/>
+  <g transform="translate(256 256) scale(0.92) translate(-318 -236)">
+    <!-- leaves -->
+    <path d="M222 206 C208 140 200 84 210 30 C230 84 240 144 244 204 Z" fill="#22c55e"/>
+    <path d="M254 204 C254 120 262 56 288 6 C294 72 282 142 270 204 Z" fill="#16a34a"/>
+    <path d="M282 206 C302 140 326 96 358 52 C342 112 318 164 300 208 Z" fill="#4ade80"/>
+    <!-- stalk -->
+    <path d="M208 200 h96 c14 0 22 10 22 24 v196 c0 36 -30 60 -70 60 s-70 -24 -70 -60 V224 c0 -14 8 -24 22 -24 z" fill="#f8fafc" stroke="#d1d5db" stroke-width="5"/>
+    <path d="M186 322 h140 v98 c0 36 -30 60 -70 60 s-70 -24 -70 -60 z" fill="#dcfce7"/>
+    <path d="M232 228 v100" stroke="#d1fae5" stroke-width="9" stroke-linecap="round"/>
+    <path d="M280 228 v100" stroke="#d1fae5" stroke-width="9" stroke-linecap="round"/>
+    <!-- face -->
+    <circle cx="228" cy="390" r="13" fill="#14532d"/>
+    <circle cx="284" cy="390" r="13" fill="#14532d"/>
+    <circle cx="233" cy="385" r="4.5" fill="#fff"/>
+    <circle cx="289" cy="385" r="4.5" fill="#fff"/>
+    <circle cx="202" cy="414" r="12" fill="#fda4af" opacity=".85"/>
+    <circle cx="310" cy="414" r="12" fill="#fda4af" opacity=".85"/>
+    <path d="M240 416 q16 16 32 0" stroke="#14532d" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- "!" idea mark -->
+    <g transform="translate(392 96) rotate(12)">
+      <rect x="-26" y="-74" width="52" height="100" rx="26" fill="#facc15" stroke="#f59e0b" stroke-width="6"/>
+      <circle cx="0" cy="58" r="25" fill="#facc15" stroke="#f59e0b" stroke-width="6"/>
+    </g>
+    <path d="M330 6 l-6 -22 M446 20 l18 -16 M468 92 l24 2" stroke="#fbbf24" stroke-width="11" stroke-linecap="round"/>
+  </g></svg>

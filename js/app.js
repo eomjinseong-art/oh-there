@@ -18,7 +18,7 @@ ko: {
  numRange:'범위', photoSaved:'사진 저장됨',
  lotsTitle:'내 주차장', lotsSub:'자주 가는 곳의 층·구역 이름을 정해 두면 저장할 때 버튼이 그대로 바뀌어요.', addLot:'+ 주차장 추가', noLots:'아직 없어요. 자주 가는 곳을 추가해 보세요.', use:'여기 주차', edit:'수정',
  lotName:'이름', lotNameHint:'예: 코엑스, 우리 아파트', lotLevels:'층 이름 (쉼표로 구분)', lotZones:'구역 이름 (쉼표로 구분)', lotNum:'번호 범위 (선택)', from:'부터', to:'까지',
- presets:'빠른 채우기', delete:'삭제', confirmDelLot:'이 주차장을 지울까요?', confirmDelRec:'이 기록을 지울까요?', lotSaved:'주차장을 저장했어요', nameNeeded:'이름을 적어 주세요',
+ presets:'빠른 채우기', delete:'삭제', confirmDelLot:'이 주차장을 삭제할까요?', confirmDelRec:'이 기록을 지울까요?', lotSaved:'주차장을 저장했어요', nameNeeded:'이름을 적어 주세요',
  pLvKo:'B1~B7·1F·옥상', pLvP:'P1~P7', pLvLevel:'Level 1~7', pLvNeg:'-1~-5', pZoneAZ:'A~Z', pZoneAF:'A~F', pZoneColor:'색깔', pZoneAnimal:'동물', pZoneNum:'1~9',
  colors:'빨강,주황,노랑,초록,파랑,보라,분홍,회색', animals:'토끼,사자,기린,펭귄,코끼리,곰,호랑이,돌고래',
  wName:'이름이 뭐예요?', wNameHint:'예: 코엑스, 우리 아파트', wLevel:'층은 어떻게 표시돼요?', wZone:'구역은 어떻게 표시돼요?',
@@ -26,6 +26,9 @@ ko: {
  wLvB:'B1, B2… (지하)', wLvP:'P1, P2…', wLvNeg:'-1, -2…', wLvF:'1F, 2F… (지상)', wUnknown:'잘 모르겠어요', wDefault:'(기본값)',
  wZnAz:'A, B, C…', wZnColor:'색깔', wZnAnimal:'동물', wZnNum:'숫자', wZnNone:'구역 없음',
  wAddCustom:'+ 직접 추가', wCustomHint:'예: 옥상, 하늘', wNext:'다음', wSkip:'건너뛰기', wStep:'단계', wSummary:'적용될 버튼', wNoZoneSum:'구역 버튼 없이 직접 입력',
+ twKindQ:'어떤 주차장이에요?', twRegular:'일반', twTower:'기계식·주차타워', twSegRegular:'일반 주차장', twSegTower:'기계식·주차타워',
+ twUnit:'호기', twTicket:'출고 번호', twPallet:'팔레트·층 (선택)', twOut:'출고', twPhoto:'📷 주차권·전광판 사진', twUnitsQ:'호기는 어떻게 표시돼요?', twTapUnits:'이 주차장에 있는 호기를 눌러 고르세요', twUnitsSum:'호기',
+ lotEdit:'수정', lotDelete:'삭제', close2:'닫기',
  settings:'설정', language:'언어', auto:'자동', data:'내 데이터', dataNote:'기록은 이 기기 안에만 있어요. 서버로 보내지 않아요.', export:'내보내기 (JSON)', import:'가져오기 (JSON)', importDone:'가져왔어요', importFail:'파일을 읽을 수 없어요',
  prefetch:'오프라인용 사진 인식 미리 받기', prefetchBusy:'내려받는 중…', prefetchDone:'준비 끝! 신호 없는 지하에서도 사진 인식이 돼요.', prefetchFail:'받지 못했어요. 신호가 좋을 때 다시 해 주세요.',
  wipe:'모든 기록 지우기', confirmWipe:'정말 모두 지울까요? 되돌릴 수 없어요.', wiped:'모두 지웠어요', privacy:'개인정보 안내', about:'소개',
@@ -55,6 +58,9 @@ en: {
  wLvB:'B1, B2… (basement)', wLvP:'P1, P2…', wLvNeg:'-1, -2…', wLvF:'1F, 2F… (above ground)', wUnknown:'Not sure', wDefault:'(default)',
  wZnAz:'A, B, C…', wZnColor:'Colors', wZnAnimal:'Animals', wZnNum:'Numbers', wZnNone:'No zones',
  wAddCustom:'+ Add my own', wCustomHint:'e.g. Roof, Sky', wNext:'Next', wSkip:'Skip', wStep:'Step', wSummary:'Buttons you’ll get', wNoZoneSum:'No zone buttons — type it yourself',
+ twKindQ:'What kind of parking is it?', twRegular:'Regular', twTower:'Mechanical / Tower', twSegRegular:'Regular lot', twSegTower:'Mechanical / Tower',
+ twUnit:'Unit', twTicket:'Pickup / ticket no.', twPallet:'Pallet / floor (optional)', twOut:'Ticket', twPhoto:'📷 Ticket or tower display photo', twUnitsQ:'How are the units labeled?', twTapUnits:'Tap the units that exist here', twUnitsSum:'Units',
+ lotEdit:'Edit', lotDelete:'Delete', close2:'Close',
  settings:'Settings', language:'Language', auto:'Auto', data:'My data', dataNote:'Records stay on this device. Nothing is sent to a server.', export:'Export (JSON)', import:'Import (JSON)', importDone:'Imported', importFail:'Could not read the file',
  prefetch:'Download photo reading for offline', prefetchBusy:'Downloading…', prefetchDone:'Ready! Photo reading works even underground.', prefetchFail:'Download failed. Try again with a good signal.',
  wipe:'Erase all records', confirmWipe:'Erase everything? This cannot be undone.', wiped:'Erased', privacy:'Privacy', about:'About',
@@ -104,7 +110,13 @@ const current = () => sortedRecs().find((r) => !r.found);
 
 /* ---------- helpers ---------- */
 const defaultLevels = () => splitList(t('defLevels'));
+const isTower = (r) => !!(r && r.kind === 'tower');
 const fmtSpot = (r) => {
+  if (isTower(r)) {
+    const tk = r.number ? `${t('twOut')} ${r.number}` : '';
+    const pl = r.zone ? `(${r.zone})` : '';
+    return [[r.level, tk].filter(Boolean).join(' · '), pl].filter(Boolean).join(' ') || '—';
+  }
   const zn = [r.zone, r.number].filter((x) => x !== '' && x != null).join('-');
   return [r.level, zn].filter(Boolean).join(' · ') || '—';
 };
@@ -165,6 +177,21 @@ function prepCanvas(bitmap, invert) {
   for (let i = 0; i < p.length; i += 4) { let g = ((p[i] - lo) * 255) / span; if (invert) g = 255 - g; p[i] = p[i + 1] = p[i + 2] = g; }
   x.putImageData(d, 0, 0); return c;
 }
+async function runOcrTower(bitmap) {
+  const w = await getWorker();
+  const units = labels().units;
+  const merged = { unit: '', ticket: '' };
+  const cv = [prepCanvas(bitmap, false), prepCanvas(bitmap, true)];
+  for (const [psm, inv] of [['6', false], ['11', false], ['6', true], ['11', true]]) {
+    await w.setParameters({ tessedit_pageseg_mode: psm });
+    const { data } = await w.recognize(cv[inv ? 1 : 0]);
+    const r = OhParse.parseTicket(data.text, units);
+    if (!merged.unit && r.unit) merged.unit = r.unit;
+    if (!merged.ticket && r.ticket) merged.ticket = r.ticket;
+    if (merged.unit && merged.ticket) break;
+  }
+  return merged;
+}
 async function runOcr(bitmap, opts) {
   const w = await getWorker();
   let best = null; const merged = { level: '', zone: '', number: '' };
@@ -206,15 +233,16 @@ function go(h) { if (location.hash === h) render(); else location.hash = h; }
 window.addEventListener('hashchange', render);
 
 function lotById(id) { return S.lots.find((l) => l.id === id); }
+const defaultUnits = () => ['1', '2', '3', '4', '5', '6'].map((n) => (L() === 'ko' ? n + '호기' : 'Unit ' + n));
 function labels() {
   const lot = draft && lotById(draft.lotId);
-  return { levels: lot && lot.levels.length ? lot.levels : defaultLevels(), zones: lot && lot.zones.length ? lot.zones : AZ, lot };
+  return { levels: lot && lot.levels.length ? lot.levels : defaultLevels(), zones: lot && lot.zones.length ? lot.zones : AZ, units: lot && lot.units && lot.units.length ? lot.units : defaultUnits(), lot };
 }
-const newDraft = (lotId) => ({ lotId: lotId || null, level: '', zone: '', number: '', place: '', memo: '', photo: null, lat: null, lon: null, step: 'level', ocr: '', busy: false });
+const newDraft = (lotId) => ({ lotId: lotId || null, kind: lotById(lotId) && lotById(lotId).kind === 'tower' ? 'tower' : 'regular', level: '', zone: '', number: '', place: '', memo: '', photo: null, lat: null, lon: null, step: 'level', ocr: '', busy: false });
 
 /* ---------- views ---------- */
 function shell(active, inner) {
-  return `<header class="top"><div class="in"><a class="brand" href="#/"><i>P</i>${esc(t('appName'))}</a>
+  return `<header class="top"><div class="in"><a class="brand" href="#/"><img class="logo" src="/icons/mascot.svg" alt="" width="34" height="34">${esc(t('appName'))}</a>
   <button class="chip" data-act="lang" aria-label="language">${L() === 'ko' ? 'EN' : '한'}</button></div>
   <nav class="tabs"><a href="#/" class="${active === 'home' ? 'on' : ''}">${esc(t('tabHome'))}</a><a href="#/lots" class="${active === 'lots' ? 'on' : ''}">${esc(t('tabLots'))}</a><a href="#/settings" class="${active === 'settings' ? 'on' : ''}">${esc(t('tabSettings'))}</a></nav></header>
   <main class="wrap">${inner}</main>`;
@@ -250,15 +278,23 @@ function viewHome() {
   <footer class="foot"><a href="/${L()}/">${esc(t('about'))}</a> · <a href="/privacy/">${esc(t('privacy'))}</a><br><a class="credit" href="https://tinalinkeom.vercel.app/" target="_blank" rel="noopener">by NadooAi / 나두Ai</a></footer>`);
 }
 
+const keypad = () => `<div class="pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '-'].map((k) => `<button class="opt" data-act="key" data-k="${k}">${k}</button>`).join('')}</div>`;
 function panelHtml(d) {
-  const { levels, zones, lot } = labels();
+  const { levels, zones, units, lot } = labels();
+  if (d.kind === 'tower') {
+    const free2 = (field, ph, ok) => `<input class="txt" id="free" data-bind="${field}" value="${esc(d[field])}" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="next"><button class="btn sm" style="margin-top:10px" data-act="stepnext">${esc(ok || t('ok'))}</button>`;
+    if (d.step === 'level') return `<div class="panel"><div class="grid g3">${units.map((x) => `<button class="opt ${d.level === x ? 'on' : ''}" data-act="pick" data-f="level" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>${free2('level', t('typeOwn'))}</div>`;
+    if (d.step === 'number') return `<div class="panel"><input class="txt" id="free" data-bind="number" value="${esc(d.number)}" placeholder="${esc(t('typeOwn'))}" autocomplete="off" inputmode="numeric" enterkeyhint="next" style="font-size:1.6rem;font-weight:800">${keypad()}<button class="btn sm" data-act="stepnext">${esc(t('ok'))}</button></div>`;
+    if (d.step === 'zone') return `<div class="panel">${free2('zone', t('typeOwn'))}</div>`;
+    return '';
+  }
   const mk = (list, field, cls) => `<div class="grid ${cls || ''}">${list.map((x) => `<button class="opt ${d[field] === x ? 'on' : ''}" data-act="pick" data-f="${field}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
   const free = (field, ph) => `<input class="txt" id="free" data-bind="${field}" value="${esc(d[field])}" placeholder="${esc(ph)}" autocomplete="off" enterkeyhint="next"><button class="btn sm" style="margin-top:10px" data-act="stepnext">${esc(t('ok'))}</button>`;
   if (d.step === 'level') return `<div class="panel">${mk(levels, 'level', levels.some((x) => x.length > 4) ? 'g3' : '')}${free('level', t('typeOwn'))}</div>`;
   if (d.step === 'zone') return `<div class="panel">${mk(zones, 'zone', zones.every((z) => z.length <= 1) ? 'g6' : 'g3')}${free('zone', t('typeOwn'))}</div>`;
   if (d.step === 'number') {
     return `<div class="panel"><input class="txt" id="free" data-bind="number" value="${esc(d.number)}" placeholder="${esc(t('typeOwn'))}" autocomplete="off" enterkeyhint="done" style="font-size:1.6rem;font-weight:800">
-    <div class="pad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '-'].map((k) => `<button class="opt" data-act="key" data-k="${k}">${k}</button>`).join('')}</div>
+    ${keypad()}
     <button class="btn sm" data-act="stepnext">${esc(t('ok'))}</button></div>`;
   }
   return '';
@@ -267,14 +303,16 @@ function viewSave() {
   const d = draft || (draft = newDraft());
   const tile = (f, lbl) => `<button class="tile ${d.step === f ? 'on' : ''}" data-act="step" data-f="${f}"><small>${esc(lbl)}</small><b>${esc(d[f] || '·')}</b></button>`;
   const noZone = !!(labels().lot && labels().lot.zoneNone);
+  const tw = d.kind === 'tower';
   return `<header class="top"><div class="in"><button class="back" data-act="cancel">${esc(t('back'))}</button><span class="brand" style="margin:0 auto 0 0">${esc(t('saveTitle'))}</span><button class="chip" data-act="lang">${L() === 'ko' ? 'EN' : '한'}</button></div></header>
   <main class="wrap">
-  <div style="margin-top:14px"><label class="btn ghost" for="photo">${esc(d.photo ? t('retake') : t('takePhoto'))}</label>
+  <div style="margin-top:14px"><label class="btn ghost" for="photo">${esc(d.photo ? t('retake') : (tw ? t('twPhoto') : t('takePhoto')))}</label>
   <input class="photoin" id="photo" type="file" accept="image/*" capture="environment">
   ${d.photo ? `<img class="thumb" alt="${esc(t('photoAlt'))}" src="${d.photo}" data-act="zoomdraft" style="max-height:120px">` : ''}
   <div class="ocr" id="ocrmsg" aria-live="polite">${esc(d.ocr)}</div></div>
   ${S.lots.length ? `<span class="fieldlbl">${esc(t('lot'))}</span><div><button class="pill ${!d.lotId ? 'on' : ''}" data-act="lot" data-id="">${esc(t('noLot'))}</button>${S.lots.map((l) => `<button class="pill ${d.lotId === l.id ? 'on' : ''}" data-act="lot" data-id="${l.id}">${esc(l.name)}</button>`).join('')}</div>` : ''}
-  <div class="tiles${noZone ? ' two' : ''}">${tile('level', t('level'))}${noZone ? '' : tile('zone', t('zone'))}${tile('number', t('number'))}</div>
+  <div class="typeseg" role="group"><button class="${tw ? '' : 'on'}" data-act="kind" data-k="regular">${esc(t('twSegRegular'))}</button><button class="${tw ? 'on' : ''}" data-act="kind" data-k="tower">${esc(t('twSegTower'))}</button></div>
+  ${tw ? `<div class="tiles">${tile('level', t('twUnit'))}${tile('number', t('twTicket'))}${tile('zone', t('twPallet'))}</div>` : `<div class="tiles${noZone ? ' two' : ''}">${tile('level', t('level'))}${noZone ? '' : tile('zone', t('zone'))}${tile('number', t('number'))}</div>`}
   <div id="panel">${panelHtml(d)}</div>
   <label class="fieldlbl" for="place">${esc(t('place'))}</label>
   <input class="txt" id="place" data-bind="place" value="${esc(d.place)}" placeholder="${esc(t('placeHint'))}" autocomplete="off">
@@ -287,6 +325,7 @@ function viewSave() {
 }
 
 const lotSummary = (l) => {
+  if (l.kind === 'tower') { const u = l.units && l.units.length ? l.units : defaultUnits(); return `${esc(t('twUnitsSum'))}: ${u.slice(0, 6).map(esc).join(', ')}${u.length > 6 ? '…' : ''}`; }
   const lv = l.levels.length ? l.levels : defaultLevels();
   const zn = l.zoneNone ? t('wZnNone') : (l.zones.length ? l.zones : AZ);
   const cut = (a) => a.slice(0, 6).join(', ') + (a.length > 6 ? '…' : '');
@@ -295,7 +334,7 @@ const lotSummary = (l) => {
 function viewLots() {
   return shell('lots', `<h1>${esc(t('lotsTitle'))}</h1><p class="muted">${esc(t('lotsSub'))}</p>
   <button class="btn" data-act="addlot">${esc(t('addLot'))}</button><div style="height:14px"></div>
-  ${S.lots.length ? S.lots.map((l) => `<div class="card lotcard"><div class="nm">${esc(l.name)}</div><div class="muted">${lotSummary(l)}</div><div class="row"><button class="btn sm" data-act="uselot" data-id="${l.id}">${esc(t('use'))}</button><button class="btn sm ghost" data-act="editlot" data-id="${l.id}">${esc(t('edit'))}</button></div></div>`).join('') : `<p class="muted">${esc(t('noLots'))}</p>`}`);
+  ${S.lots.length ? S.lots.map((l) => `<div class="card lotcard" role="button" tabindex="0" data-act="lotmenu" data-id="${l.id}"><div class="nm">${esc(l.name)}${l.kind === 'tower' ? `<span class="kind">${esc(t('twTower'))}</span>` : ''}</div><div class="muted">${lotSummary(l)}</div><span class="chev" aria-hidden="true">›</span></div>`).join('') : `<p class="muted">${esc(t('noLots'))}</p>`}`);
 }
 
 /* ---- lot wizard: one question per screen ---- */
@@ -314,24 +353,36 @@ function detectStyle(styles, list, isNone) {
 }
 function initLotForm(id) {
   const l = lotById(id);
-  if (!l) return { id: null, step: 1, name: '', lvStyle: null, levels: [], lvCustom: [], znStyle: null, zones: [], znCustom: [], lat: null, lon: null };
+  if (!l) return { id: null, step: 1, kind: 'regular', name: '', lvStyle: null, levels: [], lvCustom: [], znStyle: null, zones: [], znCustom: [], units: [], unitsTouched: false, lat: null, lon: null };
   const lvStyle = detectStyle(LV_STYLES(), l.levels, false);
   const znStyle = detectStyle(ZN_STYLES(), l.zones, l.zoneNone);
   const extra = (styles, st, list) => (st === 'custom' ? list.slice() : (styles[st] ? list.filter((x) => !styles[st].cands.includes(x)) : []));
-  return { id: l.id, step: 1, name: l.name, lvStyle, levels: l.levels.slice(), lvCustom: extra(LV_STYLES(), lvStyle, l.levels), znStyle, zones: l.zones.slice(), znCustom: extra(ZN_STYLES(), znStyle, l.zones), lat: l.lat ?? null, lon: l.lon ?? null };
+  return { id: l.id, step: 1, kind: l.kind === 'tower' ? 'tower' : 'regular', units: (l.units || []).slice(), unitsTouched: !!(l.units && l.units.length), name: l.name, lvStyle, levels: l.levels.slice(), lvCustom: extra(LV_STYLES(), lvStyle, l.levels), znStyle, zones: l.zones.slice(), znCustom: extra(ZN_STYLES(), znStyle, l.zones), lat: l.lat ?? null, lon: l.lon ?? null };
 }
 const lotLevelsOut = (f) => (f.lvStyle === null || f.lvStyle === 'default' ? [] : f.levels);
 const lotZonesOut = (f) => (f.znStyle === null || f.znStyle === 'default' || f.znStyle === 'none' ? [] : f.zones);
 function lotWizardHtml() {
   const f = lotForm; const step = f.step;
-  const dots = [1, 2, 3].map((n) => `<i class="${n <= step ? 'on' : ''}"></i>`).join('');
+  const seq = f.kind === 'tower' ? [1, 2, 3] : [1, 2, 3, 4];
+  const dots = seq.map((n) => `<i class="${n <= step ? 'on' : ''}"></i>`).join('');
   let body = '', footer = '';
   const chip = (kind, k, lbl, extra) => `<button class="choice ${f[kind] === k ? 'on' : ''}" data-act="lotstyle" data-kind="${kind}" data-k="${k}">${esc(lbl)}${extra ? ` <small>${esc(extra)}</small>` : ''}</button>`;
   if (step === 1) {
+    body = `<h1 class="q">${esc(t('twKindQ'))}</h1><div class="choices"><button class="choice ${f.kind === 'regular' ? 'on' : ''}" data-act="lotkind" data-k="regular">${esc(t('twRegular'))}</button><button class="choice ${f.kind === 'tower' ? 'on' : ''}" data-act="lotkind" data-k="tower">${esc(t('twTower'))}</button></div>`;
+    footer = `<button class="btn" data-act="lotnext">${esc(t('wNext'))}</button>`;
+  } else if (step === 2) {
     body = `<h1 class="q">${esc(t('wName'))}</h1><input class="txt big" id="lname" data-lf="name" value="${esc(f.name)}" placeholder="${esc(t('wNameHint'))}" autocomplete="off" enterkeyhint="next">`;
     footer = `<button class="btn" data-act="lotnext" id="lotnext" ${f.name.trim() ? '' : 'disabled'}>${esc(t('wNext'))}</button>`;
-  } else if (step === 2 || step === 3) {
-    const isLv = step === 2; const kind = isLv ? 'lvStyle' : 'znStyle';
+  } else if (step === 3 && f.kind === 'tower') {
+    const pool = defaultUnits();
+    for (const c of f.units) if (!pool.includes(c)) pool.push(c);
+    body = `<h1 class="q">${esc(t('twUnitsQ'))}</h1><p class="muted" style="margin:0 0 8px">${esc(t('twTapUnits'))}</p>
+      <div class="grid g3">${pool.map((x) => `<button class="opt tog ${f.units.includes(x) ? 'on' : ''}" data-act="lottog" data-kind="units" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      ${f.addOpenU ? '' : `<div class="addcustom"><button class="linkbtn" data-act="lotaddshow" data-kind="units">${esc(t('wAddCustom'))}</button></div>`}
+      <div class="addcustom row" id="addrow-units" ${f.addOpenU ? '' : 'hidden'}><input class="txt" id="addtxt-units" placeholder="${esc(t('wCustomHint'))}" autocomplete="off" enterkeyhint="done"><button class="btn sm" style="flex:0 0 auto;width:auto;padding:0 18px" data-act="lotaddok" data-kind="units">${esc(t('ok'))}</button></div>`;
+    footer = `<div class="row"><button class="btn ghost" data-act="lotskip">${esc(t('wSkip'))}</button><button class="btn" data-act="lotsave">${esc(t('save'))}</button></div>`;
+  } else if (step === 3 || step === 4) {
+    const isLv = step === 3; const kind = isLv ? 'lvStyle' : 'znStyle';
     const styles = isLv ? LV_STYLES() : ZN_STYLES();
     const st = f[kind];
     body = `<h1 class="q">${esc(t(isLv ? 'wLevel' : 'wZone'))}</h1><div class="choices">`
@@ -359,7 +410,7 @@ function lotWizardHtml() {
     }
     footer = `<div class="row"><button class="btn ghost" data-act="lotskip">${esc(t('wSkip'))}</button><button class="btn" data-act="${isLv ? 'lotnext' : 'lotsave'}">${esc(isLv ? t('wNext') : t('save'))}</button></div>${f.id && !isLv ? `<button class="btn danger sm" style="margin-top:10px" data-act="lotdel">${esc(t('delete'))}</button>` : ''}`;
   }
-  return `<header class="top"><div class="in"><button class="back" data-act="lotprev">${esc(t('back'))}</button><span class="brand" style="margin:0 auto 0 0">${esc(f.name.trim() || t('lotsTitle'))}</span><span class="dots" aria-label="${step}/3">${dots}</span></div></header>
+  return `<header class="top"><div class="in"><button class="back" data-act="lotprev">${esc(t('back'))}</button><span class="brand" style="margin:0 auto 0 0">${esc(f.name.trim() || t('lotsTitle'))}</span><span class="dots" aria-label="${step}/${seq.length}">${dots}</span></div></header>
   <main class="wrap">${body}<div class="savebar">${footer}</div></main>`;
 }
 function viewLotEdit(id) { if (!lotForm) lotForm = initLotForm(id); return lotWizardHtml(); }
@@ -402,7 +453,7 @@ function rerenderPanel() {
 }
 
 /* ---------- actions ---------- */
-function nextStep() { draft.step = { level: 'zone', zone: 'number', number: null }[draft.step] || null; }
+function nextStep() { const map = draft.kind === 'tower' ? { level: 'number', number: 'zone', zone: null } : { level: 'zone', zone: 'number', number: null }; draft.step = map[draft.step] || null; }
 const actions = {
   lang() { langPref = L() === 'ko' ? 'en' : 'ko'; LS.set('oh.lang', langPref); render(); },
   setlang(el) { langPref = el.dataset.v; LS.set('oh.lang', langPref); render(); },
@@ -413,7 +464,9 @@ const actions = {
   zoom(el) { const r = S.records.find((x) => x.id === el.dataset.id); if (r && r.photo) lightbox(r.photo); },
   zoomdraft() { if (draft && draft.photo) lightbox(draft.photo); },
   rec(el) { showRecord(el.dataset.id); },
+  lotmenu(el) { showLotMenu(el.dataset.id); },
   cancel() { draft = null; go('#/'); },
+  kind(el) { draft.kind = el.dataset.k; draft.step = 'level'; render(); },
   step(el) { draft.step = el.dataset.f; rerenderPanel(); if (draft.step) focusFree(false); },
   pick(el) { draft[el.dataset.f] = el.dataset.v; nextStep(); rerenderPanel(); },
   stepnext() { nextStep(); rerenderPanel(); },
@@ -427,7 +480,8 @@ const actions = {
     if (!draft.place || (prev && draft.place === prev.name)) draft.place = lot ? lot.name : '';
     if (lot && lot.lat != null && draft.lat == null) { draft.lat = lot.lat; draft.lon = lot.lon; }
     draft.level = ''; draft.zone = ''; draft.number = ''; draft.step = 'level';
-    document.getElementById('place').value = draft.place; rerenderPanel();
+    draft.kind = lot && lot.kind === 'tower' ? 'tower' : 'regular';
+    render();
     document.querySelectorAll('[data-act="lot"]').forEach((b) => b.classList.toggle('on', b.dataset.id === (draft.lotId || '')));
   },
   async gps() {
@@ -439,7 +493,7 @@ const actions = {
   },
   async commit() {
     if (!draft.level && !draft.zone && !draft.number) return toast(t('needOne'));
-    const rec = { id: uid(), ts: Date.now(), level: draft.level.trim(), zone: draft.zone.trim(), number: draft.number.trim(), lotId: draft.lotId, place: draft.place.trim(), memo: draft.memo.trim(), lat: draft.lat, lon: draft.lon, photo: draft.photo, found: false };
+    const rec = { id: uid(), ts: Date.now(), level: draft.level.trim(), zone: draft.zone.trim(), number: draft.number.trim(), kind: draft.kind === 'tower' ? 'tower' : 'regular', lotId: draft.lotId, place: draft.place.trim(), memo: draft.memo.trim(), lat: draft.lat, lon: draft.lon, photo: draft.photo, found: false };
     for (const r of S.records) if (!r.found) { r.found = true; r.foundTs = rec.ts; await DB.put(r); }
     await DB.put(rec); S.records.push(rec); draft = null; toast(t('saved')); go('#/');
   },
@@ -449,13 +503,16 @@ const actions = {
   lotprev() { if (lotForm && lotForm.step > 1) { lotForm.step--; rerenderWizard(); } else { lotForm = null; go('#/lots'); } },
   lotback() { lotForm = null; go('#/lots'); },
   lotnext() {
-    if (lotForm.step === 1 && !lotForm.name.trim()) { toast(t('nameNeeded')); return; }
+    if (lotForm.step === 2 && !lotForm.name.trim()) { toast(t('nameNeeded')); return; }
     lotForm.step++; rerenderWizard(); window.scrollTo(0, 0);
   },
+  lotkind(el) { lotForm.kind = el.dataset.k; rerenderWizard(); },
   lotskip() {
-    const f = lotForm; const isLv = f.step === 2;
+    const f = lotForm;
+    if (f.kind === 'tower') { actions.lotsave(); window.scrollTo(0, 0); return; }
+    const isLv = f.step === 3;
     if (!f[isLv ? 'lvStyle' : 'znStyle']) f[isLv ? 'lvStyle' : 'znStyle'] = 'default';
-    if (isLv) { f.step = 3; rerenderWizard(); } else actions.lotsave();
+    if (isLv) { f.step = 4; rerenderWizard(); } else actions.lotsave();
     window.scrollTo(0, 0);
   },
   lotstyle(el) {
@@ -470,17 +527,19 @@ const actions = {
   },
   lottog(el) {
     const key = el.dataset.kind, v = el.dataset.v; const arr = lotForm[key];
+    if (key === 'units') lotForm.unitsTouched = true;
     const i = arr.indexOf(v); if (i >= 0) arr.splice(i, 1); else {
       // keep pool order
       const styles = key === 'levels' ? LV_STYLES() : ZN_STYLES(); const st = key === 'levels' ? lotForm.lvStyle : lotForm.znStyle;
-      const pool = st && styles[st] ? styles[st].cands : [];
+      const pool = key === 'units' ? defaultUnits() : (st && styles[st] ? styles[st].cands : []);
       arr.push(v); arr.sort((a, b) => { const ia = pool.indexOf(a), ib = pool.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
     }
     rerenderWizard();
   },
-  lotaddshow(el) { const k = el.dataset.kind; lotForm[k === 'levels' ? 'addOpenL' : 'addOpenZ'] = true; rerenderWizard(); const row = document.getElementById('addrow-' + k); if (row) row.querySelector('input').focus(); },
+  lotaddshow(el) { const k = el.dataset.kind; lotForm[k === 'units' ? 'addOpenU' : k === 'levels' ? 'addOpenL' : 'addOpenZ'] = true; rerenderWizard(); const row = document.getElementById('addrow-' + k); if (row) row.querySelector('input').focus(); },
   lotaddok(el) {
     const k = el.dataset.kind; const inp = document.getElementById('addtxt-' + k); const v = inp.value.trim(); if (!v) return;
+    if (k === 'units') { if (!lotForm.units.includes(v)) lotForm.units.push(v); lotForm.unitsTouched = true; rerenderWizard(); return; }
     const custom = k === 'levels' ? lotForm.lvCustom : lotForm.znCustom;
     if (!custom.includes(v)) custom.push(v);
     if (!lotForm[k].includes(v)) lotForm[k].push(v);
@@ -488,7 +547,7 @@ const actions = {
   },
   async lotsave() {
     const f = lotForm; if (!f.name.trim()) { f.step = 1; rerenderWizard(); return toast(t('nameNeeded')); }
-    const lot = { id: f.id || uid(), name: f.name.trim(), levels: lotLevelsOut(f), zones: lotZonesOut(f), zoneNone: f.znStyle === 'none', numMin: null, numMax: null, lat: f.lat ?? null, lon: f.lon ?? null };
+    const lot = { id: f.id || uid(), name: f.name.trim(), levels: lotLevelsOut(f), zones: lotZonesOut(f), zoneNone: f.znStyle === 'none', numMin: null, numMax: null, kind: f.kind === 'tower' ? 'tower' : 'regular', units: f.kind === 'tower' ? f.units : [], lat: f.lat ?? null, lon: f.lon ?? null };
     const i = S.lots.findIndex((l) => l.id === lot.id); if (i >= 0) S.lots[i] = lot; else S.lots.push(lot);
     saveLots(); lotForm = null; toast(t('lotSaved')); go('#/lots');
   },
@@ -504,6 +563,24 @@ const actions = {
   },
   async wipe() { if (!confirm(t('confirmWipe'))) return; await DB.clear(); S.records = []; S.lots = []; saveLots(); toast(t('wiped')); render(); }
 };
+function showLotMenu(id) {
+  const l = lotById(id); if (!l) return;
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><p class="snm">${esc(l.name)}</p><div class="actions">
+    <button class="btn" data-m="edit">${esc(t('lotEdit'))}</button>
+    <button class="btn danger" data-m="del">${esc(t('lotDelete'))}</button>
+    <button class="btn ghost" data-m="close">${esc(t('close2'))}</button></div></div>`;
+  m.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-m]');
+    if (!a && e.target !== m) return;
+    const k = a && a.dataset.m;
+    if (k === 'del' && !confirm(t('confirmDelLot'))) return;
+    m.remove();
+    if (k === 'edit') { lotForm = null; go('#/lot/' + id); }
+    if (k === 'del') { S.lots = S.lots.filter((x) => x.id !== id); saveLots(); render(); }
+  });
+  document.body.appendChild(m);
+}
 function showRecord(id) {
   const r = S.records.find((x) => x.id === id); if (!r) return;
   const m = document.createElement('div'); m.className = 'modal';
@@ -527,9 +604,10 @@ document.addEventListener('click', (e) => {
 document.addEventListener('input', (e) => {
   const el = e.target;
   if (el.dataset.bind && draft) { draft[el.dataset.bind] = el.value; const tl = document.querySelector(`.tile[data-f="${el.dataset.bind}"] b`); if (tl) tl.textContent = el.value || '·'; }
-  if (el.dataset.lf && lotForm) { lotForm[el.dataset.lf] = el.value; const nb = document.getElementById('lotnext'); if (nb && lotForm.step === 1) nb.disabled = !lotForm.name.trim(); }
+  if (el.dataset.lf && lotForm) { lotForm[el.dataset.lf] = el.value; const nb = document.getElementById('lotnext'); if (nb && lotForm.step === 2) nb.disabled = !lotForm.name.trim(); }
 });
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('lotcard')) { showLotMenu(e.target.dataset.id); return; }
   if (e.key !== 'Enter') return;
   if (e.target.id === 'free') { e.preventDefault(); actions.stepnext(); }
   if (e.target.id === 'lname') { e.preventDefault(); actions.lotnext(); }
@@ -555,6 +633,15 @@ async function handlePhoto(file) {
     const bmp = await loadBitmap(file);
     draft.photo = await compress(bmp, 900, 0.62);
     draft.ocr = t('ocrLoading'); render();
+    if (draft.kind === 'tower') {
+      const tk = await runOcrTower(bmp);
+      if (tk.unit && !draft.level) draft.level = tk.unit;
+      if (tk.ticket) draft.number = tk.ticket;
+      draft.ocr = (tk.unit || tk.ticket) ? t('ocrDone') + '  [' + fmtSpot({ kind: 'tower', level: draft.level, number: draft.number }) + ']' : t('ocrNone');
+      draft.step = !draft.level ? 'level' : !draft.number ? 'number' : null;
+      if (route()[0] === 'save') render();
+      return;
+    }
     const { levels, zones } = labels();
     const res = await runOcr(bmp, { levels, zones });
     if (res.score) {

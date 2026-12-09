@@ -1,4 +1,4 @@
-:root{--accent:#0284c7;--accent-d:#026aa2;--accent-l:#e0f2fe;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#fff;--soft:#f8fafc;--ok:#16a34a;--danger:#dc2626;--r:20px}
+:root{--accent:#16a34a;--accent-d:#15803d;--accent-l:#dcfce7;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--bg:#fff;--soft:#f8fafc;--ok:#16a34a;--danger:#dc2626;--r:20px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:18px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",Roboto,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
@@ -25,7 +25,7 @@ h2{font-size:1.1rem;margin:24px 0 8px}
 .btn[disabled]{opacity:.4}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .card{border:1.5px solid var(--line);border-radius:var(--r);padding:16px;background:#fff}
-.hero{margin-top:16px;background:linear-gradient(180deg,var(--accent-l),#fff);border:1.5px solid #bae6fd;border-radius:28px;padding:22px 16px;text-align:center}
+.hero{margin-top:16px;background:linear-gradient(180deg,var(--accent-l),#fff);border:1.5px solid #bbf7d0;border-radius:28px;padding:22px 16px;text-align:center}
 .hero .lbl{font-size:.9rem;font-weight:700;color:var(--accent-d)}
 .spot{font-size:clamp(52px,17vw,104px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:6px 0;word-break:break-word}
 .spot.empty{font-size:2rem;color:var(--mute)}
@@ -105,3 +105,13 @@ input::placeholder,textarea::placeholder{color:#b0b8c4;opacity:1}
 .sumcard{margin-top:20px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font-size:.95rem;display:flex;flex-direction:column;gap:4px}
 [hidden]{display:none!important}
 .savebar{padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px))}
+.brand .logo{width:34px;height:34px;border-radius:10px;display:block}
+/* lot card + sheet */
+.lotcard{cursor:pointer;position:relative;padding-right:44px}
+.lotcard:active{background:var(--soft)}
+.lotcard .chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:1.6rem;font-weight:400}
+.lotcard .kind{display:inline-block;font-size:.72rem;font-weight:800;border-radius:6px;padding:1px 7px;background:var(--accent-l);color:var(--accent-d);margin-left:8px;vertical-align:middle}
+.sheet .snm{font-weight:900;font-size:1.35rem;text-align:center;margin:0 0 14px}
+.typeseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+.typeseg button{min-height:52px;border:2px solid var(--line);background:#fff;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;padding:4px}
+.typeseg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
